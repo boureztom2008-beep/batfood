@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="restos.page">Les restos, Bat'Food</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/restos.js"></script>
+</head>
+<body>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte">Carte</a>
+      <a href="restos.html" data-t="nav.restos" aria-current="page">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+    </nav>
+    <h1 data-t="restos.titre">Les restos avec qui on travaille</h1>
+  </header>
+
+  <main>
+    <p class="note large" data-t="restos.note">Ce sont des exemples. Les vrais restos partenaires seront affichés ici.</p>
+    <div id="restos" class="restos"><p data-t="chargement">Chargement…</p></div>
+    <section class="bande">
+      <h2 data-t="restos.vote">Lequel cette semaine ?</h2>
+      <a class="bouton principal" href="vote.html" data-t="restos.vote.lien">Aller au vote</a>
+    </section>
+  </main>
+
+  <p id="message" role="status"></p>
+</body>
+</html>

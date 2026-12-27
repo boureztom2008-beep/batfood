@@ -1,41 +1,28 @@
-// Page d'accueil : la carte, la liste des bâtiments et le partage.
+// Page d'accueil : la rue, la carte, la liste des bâtiments et le partage.
 import { estDebloque, phraseManquants } from "./batiment.js";
+import { afficherMessage, creer, creerBouton, creerFenetres, t } from "./commun.js";
 import { SEUIL_DEBLOCAGE } from "./config.js";
 import { lireBatiments } from "./data.js";
 
-// ---------- Petites fonctions utiles ----------
-
-// Crée un élément HTML. On passe par textContent (et pas innerHTML) :
-// un nom de bâtiment proposé par un inconnu ne pourra pas injecter de code.
-function creer(balise, classe, texte) {
-  const element = document.createElement(balise);
-  if (classe) element.className = classe;
-  if (texte !== undefined) element.textContent = texte;
-  return element;
-}
-
 function phraseSoirs(batiment) {
-  const soirs = batiment.soirs.map((soir) => `le ${soir}`).join(" et ");
+  const soirs = batiment.soirs.map((soir) => t(`jour.${soir}`)).join(t("et"));
   return estDebloque(batiment)
-    ? `Livraison ${soirs} à 19h30`
-    : `Livraison ${soirs} dès ${SEUIL_DEBLOCAGE} inscrits`;
+    ? t("soirs.debloque", { soirs })
+    : t("soirs.bloque", { soirs, seuil: SEUIL_DEBLOCAGE });
 }
+
+const phraseEtat = (batiment) =>
+  estDebloque(batiment) ? t("etat.debloque") : phraseManquants(batiment);
+
+const phraseCompteur = (batiment) =>
+  t("bat.compteur", { nom: batiment.nom, n: batiment.inscrits, seuil: SEUIL_DEBLOCAGE });
 
 // ---------- Partage ----------
 
-let minuterieMessage;
-function afficherMessage(texte) {
-  const zone = document.querySelector("#message");
-  zone.textContent = texte;
-  zone.classList.add("visible");
-  clearTimeout(minuterieMessage);
-  minuterieMessage = setTimeout(() => zone.classList.remove("visible"), 3500);
-}
-
 async function partager(batiment) {
   const texte = estDebloque(batiment)
-    ? `${batiment.nom} : bâtiment débloqué sur Bat'Food, inscris-toi`
-    : `${phraseManquants(batiment)} à ${batiment.nom}, inscris-toi`;
+    ? t("partage.debloque", { nom: batiment.nom })
+    : t("partage.manque", { manque: phraseManquants(batiment), nom: batiment.nom });
 
   // Le lien ouvre directement la carte sur ce bâtiment.
   const lien = new URL(location.pathname, location.origin);
@@ -54,67 +41,68 @@ async function partager(batiment) {
   // Sinon, on copie le message.
   try {
     await navigator.clipboard.writeText(`${texte} : ${lien.href}`);
-    afficherMessage("Message copié, tu peux le coller où tu veux.");
+    afficherMessage(t("partage.copie"));
   } catch {
-    afficherMessage("Le partage n'a pas marché. Copie l'adresse de la page.");
+    afficherMessage(t("partage.erreur"));
   }
-}
-
-function boutonPartager(batiment) {
-  const bouton = creer("button", "bouton", "Partager");
-  bouton.type = "button";
-  bouton.setAttribute("aria-label", `Partager ${batiment.nom}`);
-  bouton.addEventListener("click", () => partager(batiment));
-  return bouton;
 }
 
 // Les boutons d'un bâtiment, dans la bulle et dans la liste.
 function creerActions(batiment) {
   const actions = creer("div", "actions");
   if (batiment.rejoint) {
-    actions.append(creer("p", "rejoint", "C'est ton bâtiment"));
+    actions.append(creer("p", "rejoint", t("bat.mien")));
   } else {
-    const rejoindre = creer("a", "bouton principal", "Rejoindre");
+    const rejoindre = creer("a", "bouton principal", t("bat.rejoindre"));
     rejoindre.href = `inscription.html?batiment=${encodeURIComponent(batiment.id)}`;
-    rejoindre.setAttribute("aria-label", `Rejoindre ${batiment.nom}`);
+    rejoindre.setAttribute("aria-label", t("bat.rejoindre.nom", { nom: batiment.nom }));
     actions.append(rejoindre);
   }
-  actions.append(boutonPartager(batiment));
+  actions.append(
+    creerBouton(
+      t("partage.bouton"),
+      "bouton",
+      () => partager(batiment),
+      t("partage.bouton.nom", { nom: batiment.nom }),
+    ),
+  );
   return actions;
+}
+
+// ---------- La rue ----------
+
+// Des immeubles plus ou moins larges, pour que la rue ne soit pas toute droite.
+// Avec 30 fenêtres, il faut un nombre de colonnes qui divise 30.
+const LARGEURS = [5, 3, 6, 5];
+
+function creerImmeuble(batiment, position, montrerSurLaCarte) {
+  const immeuble = creerBouton(
+    "",
+    "immeuble",
+    () => montrerSurLaCarte(batiment.id),
+    `${phraseCompteur(batiment)}. ${t("bat.voir")}`,
+  );
+  const facade = creerFenetres(batiment.inscrits, SEUIL_DEBLOCAGE);
+  facade.style.setProperty("--colonnes", LARGEURS[position % LARGEURS.length]);
+  immeuble.append(
+    creer("span", "nom-court", batiment.nom),
+    creer("span", "nombre", `${batiment.inscrits}/${SEUIL_DEBLOCAGE}`),
+    facade,
+  );
+  return immeuble;
 }
 
 // ---------- Liste des bâtiments ----------
 
-// La façade : une fenêtre par place, allumée pour chaque inscrit.
-function creerFacade(batiment) {
-  const facade = creer("div", "facade");
-  facade.setAttribute("aria-hidden", "true"); // le compteur dit déjà la même chose
-  for (let i = 0; i < SEUIL_DEBLOCAGE; i++) {
-    facade.append(creer("span", i < batiment.inscrits ? "fenetre allumee" : "fenetre"));
-  }
-  return facade;
-}
-
-function creerFiche(batiment, montrerSurLaCarte) {
+function creerFiche(batiment) {
   const fiche = creer("li", estDebloque(batiment) ? "fiche debloque" : "fiche");
-
-  const nom = creer("h3");
-  const lienCarte = creer("button", "nom", batiment.nom);
-  lienCarte.type = "button";
-  lienCarte.title = "Voir sur la carte";
-  lienCarte.addEventListener("click", () => montrerSurLaCarte(batiment.id));
-  nom.append(lienCarte);
-
-  const infos = creer("div", "infos");
-  infos.append(
-    nom,
+  fiche.append(
+    creer("h3", "", batiment.nom),
     creer("p", "compteur", `${batiment.inscrits}/${SEUIL_DEBLOCAGE}`),
-    creer("p", "etat", estDebloque(batiment) ? "Débloqué" : phraseManquants(batiment)),
+    creer("p", "etat", phraseEtat(batiment)),
     creer("p", "soirs", phraseSoirs(batiment)),
     creerActions(batiment),
   );
-
-  fiche.append(creerFacade(batiment), infos);
   return fiche;
 }
 
@@ -124,7 +112,7 @@ function creerBulle(batiment) {
   const bulle = creer("div", "bulle");
   bulle.append(
     creer("strong", "", batiment.nom),
-    creer("p", "", estDebloque(batiment) ? "Débloqué" : phraseManquants(batiment)),
+    creer("p", "", phraseEtat(batiment)),
     creer("p", "", phraseSoirs(batiment)),
     creerActions(batiment),
   );
@@ -145,7 +133,7 @@ function creerCarte(batiments) {
     fadeAnimation: !sansAnimation,
   });
 
-  L.control.zoom({ zoomInTitle: "Zoomer", zoomOutTitle: "Dézoomer" }).addTo(carte);
+  L.control.zoom({ zoomInTitle: t("carte.zoom"), zoomOutTitle: t("carte.dezoom") }).addTo(carte);
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -172,7 +160,7 @@ function creerCarte(batiments) {
       }),
     }).addTo(carte);
 
-    epingle.getElement().setAttribute("aria-label", `${batiment.nom}, ${compteur} inscrits`);
+    epingle.getElement().setAttribute("aria-label", phraseCompteur(batiment));
     epingle.bindPopup(creerBulle(batiment), { maxWidth: 260 });
     epingles.set(batiment.id, epingle);
   }
@@ -196,7 +184,7 @@ async function demarrer() {
   try {
     batiments = await lireBatiments();
   } catch {
-    liste.replaceChildren(creer("li", "", "Les bâtiments ne se chargent pas. Recharge la page."));
+    liste.replaceChildren(creer("li", "", t("erreur.chargement")));
     return;
   }
 
@@ -205,10 +193,13 @@ async function demarrer() {
   if (window.L) {
     montrerSurLaCarte = creerCarte(batiments);
   } else {
-    document.querySelector("#carte").textContent = "La carte ne se charge pas. La liste reste à jour.";
+    document.querySelector("#carte").textContent = t("carte.erreur");
   }
 
-  liste.replaceChildren(...batiments.map((b) => creerFiche(b, montrerSurLaCarte)));
+  liste.replaceChildren(...batiments.map(creerFiche));
+  document
+    .querySelector("#rue")
+    .replaceChildren(...batiments.map((b, i) => creerImmeuble(b, i, montrerSurLaCarte)));
 
   // Lien partagé : index.html?batiment=billard
   const demande = new URLSearchParams(location.search).get("batiment");

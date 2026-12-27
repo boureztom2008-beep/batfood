@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="proposer.page">Proposer un bâtiment, Bat'Food</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/proposer.js"></script>
+</head>
+<body>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte">Carte</a>
+      <a href="restos.html" data-t="nav.restos">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer" aria-current="page">Proposer</a>
+    </nav>
+    <h1 data-t="proposer.titre">Ton bâtiment n'y est pas ?</h1>
+    <p class="intro" data-t="proposer.note">Cherche-le dans la liste et dis que tu y habites. À 10 personnes, il peut aller sur la carte.</p>
+  </header>
+
+  <main>
+    <div class="proposer">
+      <section>
+        <h2 data-t="proposer.liste">Bâtiments proposés</h2>
+        <ul id="propositions"><li data-t="chargement">Chargement…</li></ul>
+      </section>
+
+      <section>
+        <h2 data-t="proposer.form">Ajouter un bâtiment</h2>
+        <p class="note" data-t="proposer.test">C'est un test : ce que tu ajoutes ne s'affiche que sur ton appareil.</p>
+        <form id="formulaire" method="post" novalidate>
+          <label for="adresse" data-t="proposer.adresse">Adresse</label>
+          <input id="adresse" name="adresse" autocomplete="off" maxlength="120" required aria-describedby="aide">
+
+          <label for="nom" data-t="proposer.nom">Nom de la résidence (facultatif)</label>
+          <input id="nom" name="nom" autocomplete="off" maxlength="60">
+
+          <p id="aide" class="aide" data-t="proposer.aide">Tout le monde verra cette adresse. N'écris ni ton nom ni ton numéro d'appartement.</p>
+          <p id="erreur" class="erreur" role="alert"></p>
+          <button class="bouton principal" type="submit" data-t="proposer.envoyer">Proposer ce bâtiment</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <p id="message" role="status"></p>
+</body>
+</html>

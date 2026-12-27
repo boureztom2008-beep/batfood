@@ -3,33 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bat'Food, le resto livré en bas de ton bâtiment</title>
+  <title data-t="accueil.page">Bat'Food, le resto livré en bas de ton bâtiment</title>
   <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
   <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#17263a">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
   <!-- "integrity" vérifie que le fichier Leaflet reçu n'a pas été modifié -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="css/style.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/accueil.js"></script>
 </head>
 <body>
-  <p class="avis-test">Site de test, chiffres fictifs</p>
-  <header class="entete">
-    <p class="marque">Bat'Food</p>
-    <h1>Le resto livré en bas de ton bâtiment</h1>
-    <p>À 30 inscrits, ton bâtiment est débloqué. Commande de 18h à 18h45 le mardi et le jeudi, on livre à 19h30.</p>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
+  <header class="entete accueil">
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte" aria-current="page">Carte</a>
+      <a href="restos.html" data-t="nav.restos">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+    </nav>
+    <h1 data-t="accueil.titre">Le resto livré en bas de ton bâtiment</h1>
+    <p class="intro" data-t="accueil.intro">À 30 inscrits, ton bâtiment est débloqué. Commande de 18h à 18h45 le mardi et le jeudi, on livre à 19h30.</p>
+
+    <!-- La rue : un immeuble par bâtiment, une fenêtre allumée par inscrit (rempli par accueil.js) -->
+    <div id="rue" class="rue" role="group" aria-label="Les bâtiments et leurs inscrits" data-t-aria="accueil.rue"></div>
+    <div class="route" aria-hidden="true">
+      <svg class="velo" viewBox="0 0 130 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="16" width="38" height="34" rx="4" fill="#ffc629"/>
+        <path d="M4 28h38" stroke="#d92e12" stroke-width="5"/>
+        <g stroke="#fff" stroke-width="5"><circle cx="28" cy="74" r="18"/><circle cx="102" cy="74" r="18"/></g>
+        <path d="M28 74l18-26h42l14 26M46 48l18 26 24-26M64 74H28M88 48l-4-12h12" stroke="#d92e12" stroke-width="5"/>
+        <path d="M50 44l22 8-6 22" stroke="#9ad4f5" stroke-width="9"/>
+        <path d="M50 44l16-26" stroke="#fff" stroke-width="13"/>
+        <path d="M66 22l22 14" stroke="#fff" stroke-width="7"/>
+        <circle cx="75" cy="10" r="8" fill="#f0b48a"/>
+        <path d="M65 9a10 9 0 0 1 20-2z" fill="#ffc629"/>
+      </svg>
+    </div>
   </header>
 
   <main>
-    <div id="carte" role="region" aria-label="Carte des bâtiments"></div>
+    <div class="carte-et-liste">
+      <div id="carte" role="region" aria-label="Carte des bâtiments" data-t-aria="accueil.carte"></div>
+      <section class="batiments" aria-labelledby="titre-batiments">
+        <h2 id="titre-batiments" data-t="accueil.liste">Où en est ton bâtiment ?</h2>
+        <ul id="liste"><li data-t="chargement">Chargement…</li></ul>
+      </section>
+    </div>
 
-    <section class="batiments" aria-labelledby="titre-batiments">
-      <h2 id="titre-batiments">Où en est ton bâtiment ?</h2>
-      <ul id="liste"><li>Chargement…</li></ul>
+    <section class="bande">
+      <h2 data-t="accueil.absent">Ton bâtiment n'y est pas ?</h2>
+      <p data-t="accueil.absent.texte">Ajoute son adresse. À partir de 10 personnes qui y habitent, il peut aller sur la carte.</p>
+      <a class="bouton principal" href="proposer.html" data-t="accueil.absent.lien">Proposer mon bâtiment</a>
     </section>
   </main>
 

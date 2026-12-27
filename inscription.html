@@ -3,51 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rejoindre mon bâtiment, Bat'Food</title>
+  <title data-t="inscription.page">Rejoindre mon bâtiment, Bat'Food</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#17263a">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/inscription.js"></script>
 </head>
 <body>
-  <p class="avis-test">Site de test, chiffres fictifs</p>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
   <header class="entete">
-    <p class="marque"><a href="index.html">Bat'Food</a></p>
-    <h1>Rejoins ton bâtiment</h1>
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte">Carte</a>
+      <a href="restos.html" data-t="nav.restos">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+    </nav>
+    <h1 data-t="inscription.titre">Rejoins ton bâtiment</h1>
   </header>
 
-  <main class="page">
-    <section id="inscription">
-      <p class="note">C'est un test : ton prénom et ton numéro ne sont ni envoyés ni enregistrés.</p>
+  <main>
+    <div class="page">
+      <section id="inscription">
+        <p class="note" data-t="inscription.note">C'est un test : ton prénom et ton numéro ne sont ni envoyés ni enregistrés.</p>
 
-      <!-- novalidate : les messages d'erreur sont les nôtres, dans inscription.js -->
-      <form id="formulaire" method="post" novalidate>
-        <label for="prenom">Prénom</label>
-        <input id="prenom" name="prenom" autocomplete="given-name" maxlength="50" required>
+        <!-- novalidate : les messages d'erreur sont les nôtres, dans inscription.js -->
+        <form id="formulaire" method="post" novalidate>
+          <label for="prenom" data-t="inscription.prenom">Prénom</label>
+          <input id="prenom" name="prenom" autocomplete="given-name" maxlength="50" required>
 
-        <label for="telephone">Numéro de téléphone</label>
-        <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" required>
+          <label for="telephone" data-t="inscription.telephone">Numéro de téléphone</label>
+          <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" required>
 
-        <label for="batiment">Bâtiment</label>
-        <select id="batiment" name="batiment" required>
-          <option value="">Choisis ton bâtiment</option>
-        </select>
+          <label for="batiment" data-t="inscription.batiment">Bâtiment</label>
+          <select id="batiment" name="batiment" required>
+            <option value="" data-t="inscription.choisir">Choisis ton bâtiment</option>
+          </select>
+          <p class="lien-absent"><a href="proposer.html" data-t="inscription.absent">Mon bâtiment n'y est pas</a></p>
 
-        <label class="accord" for="accord">
-          <input id="accord" name="accord" type="checkbox" required>
-          <span>J'accepte que Bat'Food utilise mon numéro pour gérer mon inscription et mes commandes. Je peux le faire supprimer quand je veux.</span>
-        </label>
+          <label class="accord" for="accord">
+            <input id="accord" name="accord" type="checkbox" required>
+            <span data-t="inscription.accord">J'accepte que Bat'Food utilise mon numéro pour gérer mon inscription et mes commandes. Je peux le faire supprimer quand je veux.</span>
+          </label>
 
-        <p id="erreur" role="alert"></p>
-        <button class="bouton principal" type="submit">Rejoindre</button>
-      </form>
-    </section>
+          <p id="erreur" class="erreur" role="alert"></p>
+          <button class="bouton principal" type="submit" data-t="bat.rejoindre">Rejoindre</button>
+        </form>
+      </section>
 
-    <section id="merci" hidden>
-      <h2 id="merci-titre" tabindex="-1"></h2>
-      <p id="merci-texte"></p>
-      <a id="merci-lien" class="bouton principal" href="index.html">Voir sur la carte</a>
-    </section>
+      <section id="merci" hidden>
+        <h2 id="merci-titre" tabindex="-1"></h2>
+        <p id="merci-texte"></p>
+        <a id="merci-vote" class="bouton principal" href="vote.html" data-t="merci.vote" hidden>Voter pour le resto</a>
+        <a id="merci-lien" class="bouton" href="index.html" data-t="merci.carte">Voir sur la carte</a>
+      </section>
+    </div>
   </main>
+
+  <p id="message" role="status"></p>
 </body>
 </html>

@@ -2,3 +2,6 @@
 
 // Nombre d'inscrits qui débloque un bâtiment.
 export const SEUIL_DEBLOCAGE = 30;
+
+// Nombre de personnes pour qu'un bâtiment proposé puisse aller sur la carte.
+export const SEUIL_PROPOSITION = 10;

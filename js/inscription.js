@@ -1,5 +1,6 @@
 // Page d'inscription : vérifie le formulaire, puis rejoint le bâtiment.
 import { estDebloque, phraseManquants } from "./batiment.js";
+import { t } from "./commun.js";
 import { lireBatiments, rejoindreBatiment } from "./data.js";
 
 const formulaire = document.querySelector("#formulaire");
@@ -24,12 +25,12 @@ async function envoyer(evenement) {
   for (const champ of formulaire.elements) champ.removeAttribute("aria-invalid");
 
   const { prenom, telephone, batiment, accord } = formulaire.elements;
-  if (!prenom.value.trim()) return signaler(prenom, "Écris ton prénom.");
+  if (!prenom.value.trim()) return signaler(prenom, t("form.prenom"));
   if (!telephoneValide(telephone.value)) {
-    return signaler(telephone, "Vérifie ton numéro, par exemple 06 12 34 56 78.");
+    return signaler(telephone, t("form.telephone"));
   }
-  if (!batiment.value) return signaler(batiment, "Choisis ton bâtiment.");
-  if (!accord.checked) return signaler(accord, "Coche la case pour qu'on puisse utiliser ton numéro.");
+  if (!batiment.value) return signaler(batiment, t("form.batiment"));
+  if (!accord.checked) return signaler(accord, t("form.accord"));
 
   try {
     await rejoindreBatiment({
@@ -40,15 +41,16 @@ async function envoyer(evenement) {
     const rejoint = (await lireBatiments()).find((b) => b.id === batiment.value);
     afficherMerci(rejoint);
   } catch {
-    erreur.textContent = "L'inscription n'a pas marché. Réessaie dans un instant.";
+    erreur.textContent = t("erreur.enregistrement");
   }
 }
 
 function afficherMerci(batiment) {
-  document.querySelector("#merci-titre").textContent = `Tu as rejoint ${batiment.nom}`;
+  document.querySelector("#merci-titre").textContent = t("merci.titre", { nom: batiment.nom });
   document.querySelector("#merci-texte").textContent = estDebloque(batiment)
-    ? "Le bâtiment est débloqué."
-    : `${phraseManquants(batiment)} pour débloquer la livraison. Partage le lien à tes voisins.`;
+    ? t("merci.debloque")
+    : t("merci.bloque", { manque: phraseManquants(batiment) });
+  document.querySelector("#merci-vote").hidden = !estDebloque(batiment);
   document.querySelector("#merci-lien").href = `index.html?batiment=${encodeURIComponent(batiment.id)}`;
 
   formulaire.reset(); // on efface le prénom et le numéro de la page
@@ -65,7 +67,7 @@ async function demarrer() {
     const demande = new URLSearchParams(location.search).get("batiment");
     if (batiments.some((b) => b.id === demande)) choix.value = demande;
   } catch {
-    erreur.textContent = "Les bâtiments ne se chargent pas. Recharge la page.";
+    erreur.textContent = t("erreur.chargement");
   }
 }
 

@@ -12,13 +12,28 @@ Puis ouvrir http://localhost:5180. Ouvrir `index.html` d'un double-clic ne march
 
 ## S'y retrouver
 
-- `index.html` : page d'accueil
-- `css/style.css` : couleurs (en haut du fichier) et mise en page
-- `js/config.js` : les règles, comme le seuil de 30 inscrits
+Une page = un fichier HTML et un fichier JavaScript du même nom (`index.html` va avec `js/accueil.js`).
+
+- `index.html` : la rue, la carte et la liste des bâtiments
+- `inscription.html` : rejoindre un bâtiment
+- `restos.html` : les restos partenaires
+- `vote.html` : le vote de la semaine, pour les bâtiments débloqués
+- `proposer.html` : les bâtiments proposés et « J'y habite aussi »
+
+Les fichiers communs :
+
+- `css/style.css` : couleurs et polices (en haut du fichier), mise en page
+- `js/config.js` : les règles, comme les seuils de 30 inscrits et de 10 personnes
+- `js/textes.js` : les textes en français et en anglais
 - `js/data.js` : les données, fausses pour l'instant
-- `js/accueil.js` : carte, liste, boutons « Rejoindre » et « Partager »
-- `js/batiment.js` : petites règles communes (débloqué ou non, places qui manquent)
-- `inscription.html` et `js/inscription.js` : inscription de test, rien n'est envoyé
+- `js/commun.js` : la langue et les petites fonctions partagées
+- `js/batiment.js` et `js/resto.js` : ce qui sert à plusieurs pages
+
+L'en-tête et le menu sont copiés dans chaque page HTML : un changement est à faire dans les cinq.
+
+## Version de test
+
+Rien n'est envoyé. Ce qu'une personne fait (rejoindre, voter, proposer) reste dans son navigateur et les autres ne le voient pas.
 
 ## Étapes
 
