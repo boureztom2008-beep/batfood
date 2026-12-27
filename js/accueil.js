@@ -128,7 +128,8 @@ function creerCarte(batiments) {
   const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const carte = L.map("carte", {
-    scrollWheelZoom: false, // la molette fait défiler la page, pas la carte
+    scrollWheelZoom: true, // molette, ou deux doigts qui glissent sur le trackpad
+    touchZoom: true, // pincer ou écarter deux doigts sur téléphone
     zoomControl: false, // remis juste après, en français
     zoomSnap: 0.25,
     zoomAnimation: !sansAnimation,
