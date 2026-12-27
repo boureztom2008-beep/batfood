@@ -38,8 +38,13 @@
 
     <!-- La rue : un immeuble par bâtiment, une fenêtre allumée par inscrit (rempli par accueil.js) -->
     <div id="rue" class="rue" role="group" aria-label="Les bâtiments et leurs inscrits" data-t-aria="accueil.rue"></div>
-    <div class="route" aria-hidden="true">
-      <svg class="velo" viewBox="0 0 130 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <div class="route">
+      <!-- Flèches affichées seulement quand la rue dépasse de l'écran -->
+      <div id="fleches" class="fleches" hidden>
+        <button id="gauche" type="button" aria-label="Bâtiments précédents" data-t-aria="rue.gauche">←</button>
+        <button id="droite" type="button" aria-label="Bâtiments suivants" data-t-aria="rue.droite">→</button>
+      </div>
+      <svg class="velo" aria-hidden="true" viewBox="0 0 130 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <rect x="4" y="16" width="38" height="34" rx="4" fill="#ffc629"/>
         <path d="M4 28h38" stroke="#d92e12" stroke-width="5"/>
         <g stroke="#fff" stroke-width="5"><circle cx="28" cy="74" r="18"/><circle cx="102" cy="74" r="18"/></g>

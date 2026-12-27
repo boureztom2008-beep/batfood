@@ -92,6 +92,30 @@ function creerImmeuble(batiment, position, montrerSurLaCarte) {
   return immeuble;
 }
 
+// Remplit la rue. Elle glisse au doigt ou au trackpad quand il y a trop
+// d'immeubles pour l'écran, et les flèches servent surtout à la souris.
+function afficherRue(batiments, montrerSurLaCarte) {
+  const rue = document.querySelector("#rue");
+  const gauche = document.querySelector("#gauche");
+  const droite = document.querySelector("#droite");
+
+  rue.classList.toggle("longue", batiments.length > 4);
+  rue.replaceChildren(...batiments.map((b, i) => creerImmeuble(b, i, montrerSurLaCarte)));
+
+  const reglerFleches = () => {
+    const reste = rue.scrollWidth - rue.clientWidth;
+    document.querySelector("#fleches").hidden = reste <= 1;
+    gauche.disabled = rue.scrollLeft <= 1;
+    droite.disabled = rue.scrollLeft >= reste - 1;
+  };
+  const avancer = (sens) => rue.scrollBy({ left: sens * rue.clientWidth * 0.75 });
+
+  gauche.addEventListener("click", () => avancer(-1));
+  droite.addEventListener("click", () => avancer(1));
+  rue.addEventListener("scroll", reglerFleches, { passive: true });
+  new ResizeObserver(reglerFleches).observe(rue); // téléphone tourné, fenêtre agrandie
+}
+
 // ---------- Liste des bâtiments ----------
 
 function creerFiche(batiment) {
@@ -197,9 +221,7 @@ async function demarrer() {
   }
 
   liste.replaceChildren(...batiments.map(creerFiche));
-  document
-    .querySelector("#rue")
-    .replaceChildren(...batiments.map((b, i) => creerImmeuble(b, i, montrerSurLaCarte)));
+  afficherRue(batiments, montrerSurLaCarte);
 
   // Lien partagé : index.html?batiment=billard
   const demande = new URLSearchParams(location.search).get("batiment");

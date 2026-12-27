@@ -76,6 +76,8 @@ export const TEXTES = {
     "accueil.titre": "Restaurant food, delivered to your building",
     "accueil.intro": "At 30 sign-ups, your building is unlocked. Order from 6:00 to 6:45 pm on Tuesdays and Thursdays, and we deliver at 7:30 pm.",
     "accueil.rue": "Buildings and their sign-ups",
+    "rue.gauche": "Previous buildings",
+    "rue.droite": "Next buildings",
     "accueil.carte": "Map of the buildings",
     "accueil.liste": "How is your building doing?",
     "accueil.absent": "Is your building missing?",
