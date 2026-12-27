@@ -75,6 +75,17 @@ function creerActions(batiment) {
 // Avec 30 fenêtres, il faut un nombre de colonnes qui divise 30.
 const LARGEURS = [5, 3, 6, 5];
 
+// Le décor entre les immeubles, dans cet ordre, qui se répète le long de la rue.
+const DECOR = ["lampadaire", "feu", "stop", "arbre"];
+
+function creerDecor(position) {
+  const nom = DECOR[position % DECOR.length];
+  const image = creer("img", `decor ${nom}`);
+  image.src = `img/${nom}.svg`;
+  image.alt = "";
+  return image;
+}
+
 function creerImmeuble(batiment, position, montrerSurLaCarte) {
   const immeuble = creerBouton(
     "",
@@ -100,20 +111,43 @@ function afficherRue(batiments, montrerSurLaCarte) {
   const droite = document.querySelector("#droite");
 
   rue.classList.toggle("longue", batiments.length > 4);
-  rue.replaceChildren(...batiments.map((b, i) => creerImmeuble(b, i, montrerSurLaCarte)));
+  const immeubles = batiments.map((b, i) => creerImmeuble(b, i, montrerSurLaCarte));
+  // Chaque décor est posé à droite de son immeuble, sauf après le dernier.
+  immeubles.slice(0, -1).forEach((immeuble, i) => immeuble.append(creerDecor(i)));
+  rue.replaceChildren(...immeubles);
+
+  // Un passage piéton devant chaque feu.
+  const marquage = document.querySelector("#marquage");
+  const placerPassages = () => {
+    marquage.style.width = `${rue.scrollWidth}px`;
+    const debut = rue.getBoundingClientRect().left - rue.scrollLeft;
+    marquage.replaceChildren(
+      ...[...rue.querySelectorAll(".feu")].map((feu) => {
+        const { left, width } = feu.getBoundingClientRect();
+        const passage = creer("span", "passage");
+        passage.style.left = `${left - debut + width / 2}px`;
+        return passage;
+      }),
+    );
+  };
 
   const reglerFleches = () => {
     const reste = rue.scrollWidth - rue.clientWidth;
     document.querySelector("#fleches").hidden = reste <= 1;
     gauche.disabled = rue.scrollLeft <= 1;
     droite.disabled = rue.scrollLeft >= reste - 1;
+    marquage.style.transform = `translateX(${-rue.scrollLeft}px)`; // la route suit la rue
   };
   const avancer = (sens) => rue.scrollBy({ left: sens * rue.clientWidth * 0.75 });
 
   gauche.addEventListener("click", () => avancer(-1));
   droite.addEventListener("click", () => avancer(1));
   rue.addEventListener("scroll", reglerFleches, { passive: true });
-  new ResizeObserver(reglerFleches).observe(rue); // téléphone tourné, fenêtre agrandie
+  // Téléphone tourné ou fenêtre agrandie : on replace tout.
+  new ResizeObserver(() => {
+    placerPassages();
+    reglerFleches();
+  }).observe(rue);
 }
 
 // ---------- Liste des bâtiments ----------

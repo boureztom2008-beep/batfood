@@ -39,6 +39,8 @@
     <!-- La rue : un immeuble par bâtiment, une fenêtre allumée par inscrit (rempli par accueil.js) -->
     <div id="rue" class="rue" role="group" aria-label="Les bâtiments et leurs inscrits" data-t-aria="accueil.rue"></div>
     <div class="route">
+      <!-- Lignes et passages piétons (placés par accueil.js, sous les feux) -->
+      <div id="marquage" class="marquage" aria-hidden="true"></div>
       <!-- Flèches affichées seulement quand la rue dépasse de l'écran -->
       <div id="fleches" class="fleches" hidden>
         <button id="gauche" type="button" aria-label="Bâtiments précédents" data-t-aria="rue.gauche">←</button>
