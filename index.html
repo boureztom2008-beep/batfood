@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bat'Food, le resto livré en bas de ton bâtiment</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17263a">
+  <!-- "integrity" vérifie que le fichier Leaflet reçu n'a pas été modifié -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/accueil.js"></script>
+</head>
+<body>
+  <p class="avis-test">Site de test, chiffres fictifs</p>
+  <header class="entete">
+    <p class="marque">Bat'Food</p>
+    <h1>Le resto livré en bas de ton bâtiment</h1>
+    <p>À 30 inscrits, ton bâtiment est débloqué. Commande de 18h à 18h45 le mardi et le jeudi, on livre à 19h30.</p>
+  </header>
+
+  <main>
+    <div id="carte" role="region" aria-label="Carte des bâtiments"></div>
+
+    <section class="batiments" aria-labelledby="titre-batiments">
+      <h2 id="titre-batiments">Où en est ton bâtiment ?</h2>
+      <ul id="liste"><li>Chargement…</li></ul>
+    </section>
+  </main>
+
+  <p id="message" role="status"></p>
+</body>
+</html>
