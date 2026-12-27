@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejoindre mon bâtiment, Bat'Food</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17263a">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/inscription.js"></script>
+</head>
+<body>
+  <p class="avis-test">Site de test, chiffres fictifs</p>
+  <header class="entete">
+    <p class="marque"><a href="index.html">Bat'Food</a></p>
+    <h1>Rejoins ton bâtiment</h1>
+  </header>
+
+  <main class="page">
+    <section id="inscription">
+      <p class="note">C'est un test : ton prénom et ton numéro ne sont ni envoyés ni enregistrés.</p>
+
+      <!-- novalidate : les messages d'erreur sont les nôtres, dans inscription.js -->
+      <form id="formulaire" method="post" novalidate>
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" autocomplete="given-name" maxlength="50" required>
+
+        <label for="telephone">Numéro de téléphone</label>
+        <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" required>
+
+        <label for="batiment">Bâtiment</label>
+        <select id="batiment" name="batiment" required>
+          <option value="">Choisis ton bâtiment</option>
+        </select>
+
+        <label class="accord" for="accord">
+          <input id="accord" name="accord" type="checkbox" required>
+          <span>J'accepte que Bat'Food utilise mon numéro pour gérer mon inscription et mes commandes. Je peux le faire supprimer quand je veux.</span>
+        </label>
+
+        <p id="erreur" role="alert"></p>
+        <button class="bouton principal" type="submit">Rejoindre</button>
+      </form>
+    </section>
+
+    <section id="merci" hidden>
+      <h2 id="merci-titre" tabindex="-1"></h2>
+      <p id="merci-texte"></p>
+      <a id="merci-lien" class="bouton principal" href="index.html">Voir sur la carte</a>
+    </section>
+  </main>
+</body>
+</html>

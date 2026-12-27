@@ -1,10 +1,9 @@
 // Page d'accueil : la carte, la liste des bâtiments et le partage.
+import { estDebloque, phraseManquants } from "./batiment.js";
 import { SEUIL_DEBLOCAGE } from "./config.js";
 import { lireBatiments } from "./data.js";
 
 // ---------- Petites fonctions utiles ----------
-
-const estDebloque = (batiment) => batiment.inscrits >= SEUIL_DEBLOCAGE;
 
 // Crée un élément HTML. On passe par textContent (et pas innerHTML) :
 // un nom de bâtiment proposé par un inconnu ne pourra pas injecter de code.
@@ -13,11 +12,6 @@ function creer(balise, classe, texte) {
   if (classe) element.className = classe;
   if (texte !== undefined) element.textContent = texte;
   return element;
-}
-
-function phraseManquants(batiment) {
-  const manque = SEUIL_DEBLOCAGE - batiment.inscrits;
-  return manque === 1 ? "Il manque 1 personne" : `Il manque ${manque} personnes`;
 }
 
 function phraseSoirs(batiment) {
@@ -74,6 +68,21 @@ function boutonPartager(batiment) {
   return bouton;
 }
 
+// Les boutons d'un bâtiment, dans la bulle et dans la liste.
+function creerActions(batiment) {
+  const actions = creer("div", "actions");
+  if (batiment.rejoint) {
+    actions.append(creer("p", "rejoint", "C'est ton bâtiment"));
+  } else {
+    const rejoindre = creer("a", "bouton principal", "Rejoindre");
+    rejoindre.href = `inscription.html?batiment=${encodeURIComponent(batiment.id)}`;
+    rejoindre.setAttribute("aria-label", `Rejoindre ${batiment.nom}`);
+    actions.append(rejoindre);
+  }
+  actions.append(boutonPartager(batiment));
+  return actions;
+}
+
 // ---------- Liste des bâtiments ----------
 
 // La façade : une fenêtre par place, allumée pour chaque inscrit.
@@ -102,7 +111,7 @@ function creerFiche(batiment, montrerSurLaCarte) {
     creer("p", "compteur", `${batiment.inscrits}/${SEUIL_DEBLOCAGE}`),
     creer("p", "etat", estDebloque(batiment) ? "Débloqué" : phraseManquants(batiment)),
     creer("p", "soirs", phraseSoirs(batiment)),
-    boutonPartager(batiment),
+    creerActions(batiment),
   );
 
   fiche.append(creerFacade(batiment), infos);
@@ -117,7 +126,7 @@ function creerBulle(batiment) {
     creer("strong", "", batiment.nom),
     creer("p", "", estDebloque(batiment) ? "Débloqué" : phraseManquants(batiment)),
     creer("p", "", phraseSoirs(batiment)),
-    boutonPartager(batiment),
+    creerActions(batiment),
   );
   return bulle;
 }
@@ -164,7 +173,7 @@ function creerCarte(batiments) {
     }).addTo(carte);
 
     epingle.getElement().setAttribute("aria-label", `${batiment.nom}, ${compteur} inscrits`);
-    epingle.bindPopup(creerBulle(batiment), { maxWidth: 230 });
+    epingle.bindPopup(creerBulle(batiment), { maxWidth: 260 });
     epingles.set(batiment.id, epingle);
   }
 

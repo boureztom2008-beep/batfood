@@ -13,5 +13,25 @@ const FAUX_BATIMENTS = [
 
 // "async" car Supabase répondra par internet : la page doit déjà savoir attendre.
 export async function lireBatiments() {
-  return FAUX_BATIMENTS;
+  const monBatiment = lireMonBatiment();
+  return FAUX_BATIMENTS.map((b) =>
+    b.id === monBatiment ? { ...b, inscrits: b.inscrits + 1, rejoint: true } : b,
+  );
+}
+
+// Version de test : le prénom et le numéro reçus ne sont ni envoyés ni gardés.
+// On retient seulement le bâtiment choisi, dans ce navigateur, pour voir le
+// compteur monter. À l'étape 2, cette fonction enverra l'inscription à Supabase.
+export async function rejoindreBatiment({ batimentId }) {
+  localStorage.setItem(CLE_MON_BATIMENT, batimentId);
+}
+
+const CLE_MON_BATIMENT = "batfood-mon-batiment";
+
+function lireMonBatiment() {
+  try {
+    return localStorage.getItem(CLE_MON_BATIMENT);
+  } catch {
+    return null; // certains navigateurs bloquent ce stockage
+  }
 }

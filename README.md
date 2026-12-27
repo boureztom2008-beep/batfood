@@ -16,7 +16,9 @@ Puis ouvrir http://localhost:5180. Ouvrir `index.html` d'un double-clic ne march
 - `css/style.css` : couleurs (en haut du fichier) et mise en page
 - `js/config.js` : les règles, comme le seuil de 30 inscrits
 - `js/data.js` : les données, fausses pour l'instant
-- `js/accueil.js` : carte, liste et bouton « Partager »
+- `js/accueil.js` : carte, liste, boutons « Rejoindre » et « Partager »
+- `js/batiment.js` : petites règles communes (débloqué ou non, places qui manquent)
+- `inscription.html` et `js/inscription.js` : inscription de test, rien n'est envoyé
 
 ## Étapes
 
