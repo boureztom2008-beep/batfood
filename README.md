@@ -19,6 +19,8 @@ Une page = un fichier HTML et un fichier JavaScript du même nom (`index.html` v
 - `restos.html` : les restos partenaires
 - `vote.html` : le vote de la semaine, pour les bâtiments débloqués
 - `proposer.html` : les bâtiments proposés et « J'y habite aussi »
+- `parrainage.html` : le code, le lien et les livraisons offertes de la personne
+- `conditions.html` : les règles du parrainage (pas de JavaScript à elle)
 
 Les fichiers communs :
 
@@ -29,9 +31,11 @@ Les fichiers communs :
 - `js/commun.js` : la langue et les petites fonctions partagées
 - `js/batiment.js` et `js/resto.js` : ce qui sert à plusieurs pages
 
-L'en-tête et le menu sont copiés dans chaque page HTML : un changement est à faire dans les cinq.
+L'en-tête et le menu sont copiés dans chaque page HTML : un changement est à faire dans les sept.
 
 ## Version de test
+
+Le parrainage n'est pas actif : les compteurs sont des exemples, et aucune récompense n'est calculée. Il faudra une base, des comptes vérifiés par SMS et la page de commande.
 
 Rien n'est envoyé. Ce qu'une personne fait (rejoindre, voter, proposer) reste dans son navigateur et les autres ne le voient pas.
 

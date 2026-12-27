@@ -32,9 +32,16 @@
       <a href="restos.html" data-t="nav.restos">Restos</a>
       <a href="vote.html" data-t="nav.vote">Vote</a>
       <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+      <a href="parrainage.html" data-t="nav.parrainage">Parrainage</a>
     </nav>
     <h1 data-t="accueil.titre">Le resto livré en bas de ton bâtiment</h1>
     <p class="intro" data-t="accueil.intro">À 30 inscrits, ton bâtiment est débloqué. Commande de 18h à 18h45 le mardi et le jeudi, on livre à 19h30.</p>
+
+    <!-- Affiché seulement si on arrive par un lien de parrainage -->
+    <p id="invitation" class="invitation" hidden>
+      <span data-t="accueil.invitation">Un ami t'invite : ta 1re livraison sera offerte.</span>
+      <a href="inscription.html" data-t="accueil.inscrire">M'inscrire</a>
+    </p>
 
     <!-- La rue : un immeuble par bâtiment, une fenêtre allumée par inscrit (rempli par accueil.js) -->
     <div id="rue" class="rue" role="group" aria-label="Les bâtiments et leurs inscrits" data-t-aria="accueil.rue"></div>
@@ -64,7 +71,7 @@
     <div class="carte-et-liste">
       <div id="carte" role="region" aria-label="Carte des bâtiments" data-t-aria="accueil.carte"></div>
       <section class="batiments" aria-labelledby="titre-batiments">
-        <h2 id="titre-batiments" data-t="accueil.liste">Où en est ton bâtiment ?</h2>
+        <h2 id="titre-batiments" data-t="accueil.liste">Le classement des bâtiments</h2>
         <ul id="liste"><li data-t="chargement">Chargement…</li></ul>
       </section>
     </div>

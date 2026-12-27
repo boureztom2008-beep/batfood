@@ -36,9 +36,41 @@ export async function lireBatiments() {
   );
 }
 
-// Le prénom et le numéro reçus ne sont ni envoyés ni gardés.
-export async function rejoindreBatiment({ batimentId }) {
+// Rien n'est envoyé et le numéro n'est pas gardé. Le début du prénom sert au code.
+export async function rejoindreBatiment({ prenom, batimentId, codeParrain }) {
   localStorage.setItem(CLE_MON_BATIMENT, batimentId);
+  // Le parrain compte seulement à la première inscription. Changer de bâtiment
+  // ensuite ne permet ni d'en ajouter un, ni de se parrainer soi-même.
+  if (lireMonCode()) return;
+  ecrireMemoire(CLE_MON_CODE, creerCode(prenom));
+  if (codeParrain) ecrireMemoire(CLE_MON_PARRAIN, codeParrain);
+}
+
+// ---------- Parrainage ----------
+// Version de test : le code est vrai, les compteurs sont des exemples.
+// Plus tard, la base vérifiera le parrain et calculera les récompenses :
+// jamais le navigateur, où n'importe qui pourrait tricher.
+
+const CLE_MON_CODE = "batfood-mon-code";
+const CLE_MON_PARRAIN = "batfood-mon-parrain";
+const FAUX_PARRAINAGE = { filleuls: 4, gagnees: 3, disponibles: 2, ceMois: 2 };
+
+export const lireMonCode = () => lireMemoire(CLE_MON_CODE, "");
+
+// "Tom" donne par exemple TOM248 : 3 lettres du prénom et 3 chiffres au hasard.
+function creerCode(prenom) {
+  const lettres = prenom.normalize("NFD").replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase();
+  const chiffres = Math.floor(100 + Math.random() * 900);
+  return `${lettres.length >= 2 ? lettres : "BAT"}${chiffres}`;
+}
+
+// Renvoie null si la personne n'a pas encore rejoint de bâtiment.
+export async function lireParrainage() {
+  // Inscrit avant l'arrivée du parrainage : on lui crée un code maintenant.
+  if (!lireMonCode() && lireMonBatiment()) ecrireMemoire(CLE_MON_CODE, creerCode(""));
+  const code = lireMonCode();
+  if (!code) return null;
+  return { ...FAUX_PARRAINAGE, code, parrain: lireMemoire(CLE_MON_PARRAIN, "") };
 }
 
 // ---------- Restos ----------

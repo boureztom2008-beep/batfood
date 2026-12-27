@@ -64,6 +64,59 @@ function preparerBoutonLangue() {
 traduirePage();
 preparerBoutonLangue();
 
+// ---------- Parrainage ----------
+// Un lien d'invitation finit par ?p=TOM24. On retient le code dès l'arrivée,
+// sur n'importe quelle page, pour le retrouver au moment de l'inscription.
+
+const CLE_INVITATION = "batfood-invitation";
+
+export const nettoyerCode = (texte) => texte.trim().toUpperCase();
+export const codeValide = (code) => /^[A-Z]{2,3}\d{2,4}$/.test(code);
+
+function retenirInvitation() {
+  const code = nettoyerCode(new URLSearchParams(location.search).get("p") ?? "");
+  if (!codeValide(code)) return;
+  try {
+    ecrireMemoire(CLE_INVITATION, code);
+  } catch {
+    // Mémoire bloquée : la personne pourra taper le code à l'inscription.
+  }
+}
+retenirInvitation();
+
+export const lireInvitation = () => lireMemoire(CLE_INVITATION, "");
+
+// ---------- Partage ----------
+
+// Fabrique un lien vers l'accueil, par exemple creerLien({ p: "TOM24" }).
+export function creerLien(parametres) {
+  const lien = new URL("./", location.href);
+  for (const [nom, valeur] of Object.entries(parametres)) {
+    if (valeur) lien.searchParams.set(nom, valeur);
+  }
+  return lien.href;
+}
+
+export async function partager(texte, lien) {
+  // Sur téléphone : le menu de partage habituel (Instagram, WhatsApp...).
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: texte, url: lien });
+      return;
+    } catch (erreur) {
+      if (erreur.name === "AbortError") return; // la personne a fermé le menu
+    }
+  }
+
+  // Sinon, on copie le message.
+  try {
+    await navigator.clipboard.writeText(`${texte} : ${lien}`);
+    afficherMessage(t("partage.copie"));
+  } catch {
+    afficherMessage(t("partage.erreur"));
+  }
+}
+
 // ---------- Fonctions utiles ----------
 
 // Crée un élément HTML. On passe par textContent (et pas innerHTML) :

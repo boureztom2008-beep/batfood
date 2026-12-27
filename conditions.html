@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="conditions.page">Conditions du parrainage, Bat'Food</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/commun.js"></script>
+</head>
+<body>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte">Carte</a>
+      <a href="restos.html" data-t="nav.restos">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+      <a href="parrainage.html" data-t="nav.parrainage" aria-current="page">Parrainage</a>
+    </nav>
+    <h1 data-t="conditions.titre">Conditions du parrainage</h1>
+  </header>
+
+  <main>
+    <div class="page conditions">
+      <p class="note" data-t="conditions.test">C'est un projet : le parrainage n'est pas encore actif.</p>
+
+      <h2 data-t="conditions.gains">Ce qu'on gagne</h2>
+      <ul>
+        <li data-t="conditions.filleul">Ton ami : sa 1re livraison est offerte.</li>
+        <li data-t="conditions.parrain">Toi : une livraison offerte quand ton ami a passé et reçu sa 1re commande. Son inscription seule ne suffit pas.</li>
+        <li data-t="conditions.batiment">Ton bâtiment : à 30 inscrits, la livraison du 1er soir est à 1 € pour tout le monde.</li>
+      </ul>
+
+      <h2 data-t="conditions.utiliser">Comment on l'utilise</h2>
+      <ul>
+        <li data-t="conditions.auto">La livraison offerte est déduite automatiquement de ta commande.</li>
+        <li data-t="conditions.une">Une seule livraison offerte par commande.</li>
+        <li data-t="conditions.repas">Seule la livraison est offerte. Le repas reste à payer.</li>
+      </ul>
+
+      <h2 data-t="conditions.limites">Les limites</h2>
+      <ul>
+        <li data-t="conditions.compte">Un seul compte par numéro de téléphone.</li>
+        <li data-t="conditions.auto-parrainage">Tu ne peux pas te parrainer toi-même.</li>
+        <li data-t="conditions.max">5 livraisons offertes gagnées par mois au maximum. Au-delà, ton ami garde la sienne.</li>
+        <li data-t="conditions.annulee">Si une commande est annulée, elle ne fait rien gagner. Une livraison offerte utilisée dessus est rendue.</li>
+        <li data-t="conditions.abus">En cas d'abus, Bat'Food peut annuler une livraison offerte.</li>
+      </ul>
+
+      <a class="bouton principal" href="parrainage.html" data-t="conditions.retour">Voir mon parrainage</a>
+    </div>
+  </main>
+
+  <p id="message" role="status"></p>
+</body>
+</html>

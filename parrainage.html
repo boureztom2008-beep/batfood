@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="parrainage.page">Parrainage, Bat'Food</title>
+  <meta name="description" content="Livraison de repas groupée par bâtiment pour les étudiants de Reims, le mardi et le jeudi à 19h30.">
+  <!-- Site de test : on demande aux moteurs de recherche de ne pas l'afficher -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d92e12">
+  <!-- Polices servies par Bunny Fonts, une alternative européenne à Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bagel-fat-one:400|figtree:400,600,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/parrainage.js"></script>
+</head>
+<body>
+  <p class="avis-test" data-t="avis">Site de test, chiffres fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <a class="marque" href="index.html">Bat'Food</a>
+      <button id="langue" type="button">English</button>
+    </div>
+    <nav class="menu">
+      <a href="index.html" data-t="nav.carte">Carte</a>
+      <a href="restos.html" data-t="nav.restos">Restos</a>
+      <a href="vote.html" data-t="nav.vote">Vote</a>
+      <a href="proposer.html" data-t="nav.proposer">Proposer</a>
+      <a href="parrainage.html" data-t="nav.parrainage" aria-current="page">Parrainage</a>
+    </nav>
+    <h1 data-t="parrainage.titre">Invite tes voisins</h1>
+    <p class="intro" data-t="parrainage.intro">Ton ami a sa 1re livraison offerte. Toi, tu en gagnes une quand il a reçu sa 1re commande.</p>
+  </header>
+
+  <main>
+    <p class="note large" data-t="parrainage.test">C'est un test : le parrainage n'est pas encore actif et les chiffres sont des exemples.</p>
+    <!-- Le code et les compteurs de la personne, remplis par parrainage.js -->
+    <div id="espace" class="espace"><p data-t="chargement">Chargement…</p></div>
+
+    <section class="bande">
+      <h2 data-t="parrainage.etapes">Comment ça marche</h2>
+      <ol class="etapes">
+        <li data-t="parrainage.etape1">Tu envoies ton lien à un ami.</li>
+        <li data-t="parrainage.etape2">Il s'inscrit avec, et sa 1re livraison est offerte.</li>
+        <li data-t="parrainage.etape3">Il reçoit sa 1re commande, et tu gagnes une livraison offerte.</li>
+      </ol>
+      <p><a class="lien" href="conditions.html" data-t="parrainage.conditions">Conditions du parrainage</a></p>
+    </section>
+  </main>
+
+  <p id="message" role="status"></p>
+</body>
+</html>

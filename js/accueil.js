@@ -1,8 +1,8 @@
 // Page d'accueil : la rue, la carte, la liste des bâtiments et le partage.
 import { estDebloque, phraseManquants } from "./batiment.js";
-import { afficherMessage, creer, creerBouton, creerFenetres, t } from "./commun.js";
+import { creer, creerBouton, creerFenetres, creerLien, lireInvitation, partager, t } from "./commun.js";
 import { SEUIL_DEBLOCAGE } from "./config.js";
-import { lireBatiments } from "./data.js";
+import { lireBatiments, lireMonCode } from "./data.js";
 
 function phraseSoirs(batiment) {
   const soirs = batiment.soirs.map((soir) => t(`jour.${soir}`)).join(t("et"));
@@ -19,32 +19,13 @@ const phraseCompteur = (batiment) =>
 
 // ---------- Partage ----------
 
-async function partager(batiment) {
+function partagerBatiment(batiment) {
   const texte = estDebloque(batiment)
     ? t("partage.debloque", { nom: batiment.nom })
     : t("partage.manque", { manque: phraseManquants(batiment), nom: batiment.nom });
-
-  // Le lien ouvre directement la carte sur ce bâtiment.
-  const lien = new URL(location.pathname, location.origin);
-  lien.searchParams.set("batiment", batiment.id);
-
-  // Sur téléphone : le menu de partage habituel (Instagram, WhatsApp...).
-  if (navigator.share) {
-    try {
-      await navigator.share({ text: texte, url: lien.href });
-      return;
-    } catch (erreur) {
-      if (erreur.name === "AbortError") return; // la personne a fermé le menu
-    }
-  }
-
-  // Sinon, on copie le message.
-  try {
-    await navigator.clipboard.writeText(`${texte} : ${lien.href}`);
-    afficherMessage(t("partage.copie"));
-  } catch {
-    afficherMessage(t("partage.erreur"));
-  }
+  // Le lien ouvre la carte sur ce bâtiment. Il contient aussi le code de
+  // parrainage de la personne, si elle en a un.
+  return partager(texte, creerLien({ batiment: batiment.id, p: lireMonCode() }));
 }
 
 // Les boutons d'un bâtiment, dans la bulle et dans la liste.
@@ -62,7 +43,7 @@ function creerActions(batiment) {
     creerBouton(
       t("partage.bouton"),
       "bouton",
-      () => partager(batiment),
+      () => partagerBatiment(batiment),
       t("partage.bouton.nom", { nom: batiment.nom }),
     ),
   );
@@ -150,11 +131,15 @@ function afficherRue(batiments, montrerSurLaCarte) {
   }).observe(rue);
 }
 
-// ---------- Liste des bâtiments ----------
+// ---------- Classement des bâtiments ----------
+// Par nombre d'inscrits, sans aucun nom de personne.
 
-function creerFiche(batiment) {
+function creerFiche(batiment, position, classement) {
+  // À égalité, deux bâtiments ont le même rang.
+  const rang = classement.findIndex((b) => b.inscrits === batiment.inscrits) + 1;
   const fiche = creer("li", estDebloque(batiment) ? "fiche debloque" : "fiche");
   fiche.append(
+    creer("p", "rang", rang),
     creer("h3", "", batiment.nom),
     creer("p", "compteur", `${batiment.inscrits}/${SEUIL_DEBLOCAGE}`),
     creer("p", "etat", phraseEtat(batiment)),
@@ -254,8 +239,12 @@ async function demarrer() {
     document.querySelector("#carte").textContent = t("carte.erreur");
   }
 
-  liste.replaceChildren(...batiments.map(creerFiche));
+  const classement = [...batiments].sort((a, b) => b.inscrits - a.inscrits);
+  liste.replaceChildren(...classement.map(creerFiche));
   afficherRue(batiments, montrerSurLaCarte);
+
+  // Venu par un lien de parrainage, et pas encore inscrit.
+  document.querySelector("#invitation").hidden = !lireInvitation() || Boolean(lireMonCode());
 
   // Lien partagé : index.html?batiment=billard
   const demande = new URLSearchParams(location.search).get("batiment");
